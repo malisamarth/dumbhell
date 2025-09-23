@@ -10,12 +10,11 @@ public class AudioManagerScript : MonoBehaviour {
 
     private AudioSource audioSource;
 
-    private static AudioManagerScript instance; // Singleton reference
+    private static AudioManagerScript instance; 
 
     private void Awake() {
 
 
-        // ✅ Singleton pattern: Only one AudioManager exists
         if (instance != null && instance != this) {
             Destroy(gameObject);
             return;
@@ -29,10 +28,7 @@ public class AudioManagerScript : MonoBehaviour {
         audioSource.loop = true;
         audioSource.playOnAwake = false;
 
-        // Run for first scene
         SceneTransitionBackgroundMusic(SceneManager.GetActiveScene());
-
-        // Subscribe to scene changes so it updates automatically
         SceneManager.activeSceneChanged += OnSceneChanged;
     }
 
@@ -72,3 +68,4 @@ public class AudioManagerScript : MonoBehaviour {
     }
 
 }
+
